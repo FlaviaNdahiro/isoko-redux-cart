@@ -3,6 +3,7 @@ import { createSelector, createSlice } from "@reduxjs/toolkit";
 
 const COUPONS = {
   MURAKOZE10: 0.1,
+  MURAKAZE10: 0.1,
   ISOKO20: 0.2,
 };
 
@@ -40,13 +41,14 @@ const cartSlice = createSlice({
 
     quantityChanged(state, action) {
       const { id, qty } = action.payload;
-
       const item = state.items.find((item) => item.id === id);
 
       if (!item) return;
 
       if (qty <= 0) {
-        state.items = state.items.filter((item) => item.id !== id);
+        state.items = state.items.filter(
+          (cartItem) => cartItem.id !== id
+        );
       } else {
         item.qty = Math.min(qty, item.stock);
       }
@@ -91,28 +93,35 @@ export const {
 
 export default cartSlice.reducer;
 
-// SELECTORS
-
 export const selectCartItems = (state) => state.cart.items;
 
 export const selectCartCount = (state) =>
-  state.cart.items.reduce((total, item) => total + item.qty, 0);
+  state.cart.items.reduce(
+    (total, item) => total + item.qty,
+    0
+  );
 
 export const selectSubtotal = createSelector(
   [selectCartItems],
   (items) =>
-    items.reduce((total, item) => total + item.price * item.qty, 0)
+    items.reduce(
+      (total, item) => total + item.price * item.qty,
+      0
+    )
 );
 
 export const selectDiscount = createSelector(
   [selectSubtotal, (state) => state.cart.coupon],
   (subtotal, coupon) =>
-    Math.round(subtotal * (COUPONS[coupon] ?? 0) * 100) / 100
+    Math.round(
+      subtotal * (COUPONS[coupon] ?? 0) * 100
+    ) / 100
 );
 
 export const selectDeliveryFee = createSelector(
   [selectSubtotal],
-  (subtotal) => (subtotal === 0 || subtotal >= 50 ? 0 : 3)
+  (subtotal) =>
+    subtotal === 0 || subtotal >= 50 ? 0 : 3
 );
 
 export const selectTotal = createSelector(

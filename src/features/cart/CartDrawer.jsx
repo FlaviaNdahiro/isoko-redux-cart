@@ -16,6 +16,11 @@ function CartDrawer() {
 
   const drawerRef = useRef(null);
 
+  const itemCount = items.reduce(
+    (total, item) => total + item.qty,
+    0
+  );
+
   useEffect(() => {
     if (!cartOpen) return;
 
@@ -44,7 +49,7 @@ function CartDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/40"
+      className="fixed inset-0 z-50 flex justify-end bg-black/50"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           dispatch(cartClosed());
@@ -59,6 +64,7 @@ function CartDrawer() {
         aria-labelledby="cart-title"
         className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl outline-none"
       >
+        {/* Cart header */}
         <div className="flex items-center justify-between border-b border-gray-200 px-6 py-5">
           <div>
             <h2
@@ -68,8 +74,11 @@ function CartDrawer() {
               Your Cart
             </h2>
 
-            <p className="text-sm text-gray-500">
-              {items.reduce((total, item) => total + item.qty, 0)} items
+            <p
+              className="text-sm text-gray-500"
+              aria-live="polite"
+            >
+              {itemCount} {itemCount === 1 ? "item" : "items"}
             </p>
           </div>
 
@@ -77,44 +86,52 @@ function CartDrawer() {
             type="button"
             onClick={() => dispatch(cartClosed())}
             aria-label="Close shopping cart"
-            className="rounded-full px-3 py-2 text-2xl text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+            className="rounded-full px-3 py-2 text-sm font-semibold text-gray-600 transition hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-600"
           >
-            ×
+            Close
           </button>
         </div>
 
+        {/* Cart content */}
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <span className="mb-4 text-6xl">🛒</span>
+            <div
+              className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-green-50 text-3xl font-bold text-green-800"
+              aria-hidden="true"
+            >
+              IS
+            </div>
 
             <h3 className="mb-2 text-xl font-bold text-gray-900">
               Your cart is empty
             </h3>
 
-            <p className="mb-6 text-gray-500">
-              Looks like you haven't added anything yet.
+            <p className="mb-6 max-w-xs text-gray-500">
+              You haven't added any products yet. Explore our products
+              and find something you love.
             </p>
 
             <button
               type="button"
               onClick={() => dispatch(cartClosed())}
-              className="rounded-xl bg-green-800 px-6 py-3 font-semibold text-white hover:bg-green-700"
+              className="rounded-xl bg-green-800 px-6 py-3 font-semibold text-white transition hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2"
             >
               Continue shopping
             </button>
           </div>
         ) : (
-          <div className="flex-1 space-y-5 overflow-y-auto p-6">
-            {items.map((item) => (
-              <CartItem key={item.id} item={item} />
-            ))}
-          </div>
-        )}
+          <>
+            <div className="flex-1 space-y-5 overflow-y-auto p-6">
+              {items.map((item) => (
+                <CartItem key={item.id} item={item} />
+              ))}
+            </div>
 
-        {items.length > 0 && (
-          <div className="max-h-[55%] overflow-y-auto border-t border-gray-200 p-6">
-            <CartSummary />
-          </div>
+            {/* Order summary */}
+            <div className="max-h-[55%] overflow-y-auto border-t border-gray-200 p-6">
+              <CartSummary />
+            </div>
+          </>
         )}
       </aside>
     </div>
