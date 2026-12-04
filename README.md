@@ -1,16 +1,122 @@
-# React + Vite
+# 🇷🇼 Isoko — Rwanda's Online Market
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Isoko is a modern online grocery shopping application built with React and Redux Toolkit. It allows users to browse products, search and sort items, manage a shopping cart, apply discount coupons, and calculate order totals.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Product Listing:** Fetches grocery products from the DummyJSON API.
+- **Search and Filtering:** Search products by name and filter by category.
+- **Sorting:** Sort products by price and name.
+- **Shopping Cart:** Add, remove, and update product quantities.
+- **Stock Management:** Displays stock availability and prevents adding quantities beyond available stock.
+- **Coupon System:** Supports `MURAKOZE10`, `MURAKAZE10`, and `ISOKO20`.
+- **Order Summary:** Automatically calculates subtotal, discounts, delivery fees, and total.
+- **Free Delivery:** Free delivery on orders of $50 or more.
+- **Currency Display:** Displays prices in Rwandan Francs (RWF).
+- **Cart Persistence:** Saves cart information in localStorage.
+- **Responsive Design:** Built with Tailwind CSS.
+- **Accessible Cart Drawer:** Supports keyboard interaction and screen-reader-friendly labels.
+- **Automated Testing:** Includes unit tests using Vitest.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- Redux Toolkit
+- React Redux
+- TanStack Query
+- Axios
+- Tailwind CSS
+- JavaScript
+- Vitest
+- ESLint
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/FlaviaNdahiro/isoko-redux-cart.git
+```
+
+Navigate into the project:
+
+```bash
+cd isoko-redux-cart
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the production application |
+| `npm run preview` | Previews the production build |
+| `npm run lint` | Checks code quality with ESLint |
+| `npm run test` | Runs tests in watch mode |
+| `npm run test:run` | Runs all tests once |
+
+## API
+
+Product data is retrieved from the [DummyJSON API](https://dummyjson.com/docs/products).
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── store.js
+│   └── cartStorage.js
+├── features/
+│   ├── cart/
+│   │   ├── CartDrawer.jsx
+│   │   ├── CartItem.jsx
+│   │   ├── CartSummary.jsx
+│   │   └── cartSlice.js
+│   ├── products/
+│   └── ui/
+├── App.jsx
+└── main.jsx
+```
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+npm run test:run
+```
+
+The project includes tests for cart functionality, cart persistence, product utilities, coupons, and order calculations.
+
+## Author
+
+**Flavia Ndahiro**
+
+GitHub: [FlaviaNdahiro](https://github.com/FlaviaNdahiro)
+
+---
+
+© 2026 Isoko Rwanda. All rights reserved.
