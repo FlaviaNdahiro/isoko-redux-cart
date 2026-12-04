@@ -1,19 +1,9 @@
-
 import { configureStore } from "@reduxjs/toolkit";
+
 import cartReducer from "../features/cart/cartSlice";
 import uiReducer from "../features/ui/uiSlice";
 
-const loadCart = () => {
-  try {
-    const savedCart = localStorage.getItem("isoko-cart");
-
-    return savedCart
-      ? JSON.parse(savedCart)
-      : undefined;
-  } catch {
-    return undefined;
-  }
-};
+import { loadCart, saveCart } from "./cartStorage";
 
 export const store = configureStore({
   reducer: {
@@ -26,13 +16,15 @@ export const store = configureStore({
   },
 });
 
+// Save cart changes to localStorage.
+let previousCart = store.getState().cart;
+
 store.subscribe(() => {
-  try {
-    localStorage.setItem(
-      "isoko-cart",
-      JSON.stringify(store.getState().cart)
-    );
-  } catch (error) {
-    console.error("Could not save cart:", error);
+  const currentCart = store.getState().cart;
+
+  // Avoid saving when only UI state changes.
+  if (currentCart !== previousCart) {
+    previousCart = currentCart;
+    saveCart(currentCart);
   }
 });
