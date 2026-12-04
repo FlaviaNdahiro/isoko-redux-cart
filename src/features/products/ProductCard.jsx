@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { itemAdded } from "../cart/cartSlice";
 
@@ -10,8 +10,15 @@ const formatPrice = (price) => {
 
 function ProductCard({ product }) {
   const dispatch = useDispatch();
+  const [imageError, setImageError] = useState(false);
+  const [added, setAdded] = useState(false);
+
+  const isOutOfStock = product.stock <= 0;
+  const isLowStock = product.stock > 0 && product.stock <= 10;
 
   const handleAddToCart = () => {
+    if (isOutOfStock) return;
+
     dispatch(
       itemAdded({
         id: product.id,
@@ -21,16 +28,30 @@ function ProductCard({ product }) {
         stock: product.stock,
       })
     );
+
+    setAdded(true);
   };
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+    <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
       <div className="flex h-52 items-center justify-center bg-gray-50 p-4">
-        <img
-          src={product.thumbnail}
-          alt={product.title}
-          className="h-full w-full object-contain"
-        />
+        {imageError ? (
+          <div
+            className="flex h-full w-full items-center justify-center text-sm text-gray-400"
+            role="img"
+            aria-label={`Image unavailable for ${product.title}`}
+          >
+            Image unavailable
+          </div>
+        ) : (
+          <img
+            src={product.thumbnail}
+            alt={product.title}
+            onError={() => setImageError(true)}
+            className="h-full w-full object-contain"
+            loading="lazy"
+          />
+        )}
       </div>
 
       <div className="p-4">
@@ -46,19 +67,34 @@ function ProductCard({ product }) {
           {formatPrice(product.price)}
         </p>
 
-        <p className="mb-4 text-sm text-gray-500">
-          {product.stock > 0
-            ? `${product.stock} available`
-            : "Out of stock"}
-        </p>
+        <div className="mb-4">
+          {isOutOfStock ? (
+            <span className="inline-flex rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+              Out of stock
+            </span>
+          ) : isLowStock ? (
+            <span className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
+              Low stock · {product.stock} left
+            </span>
+          ) : (
+            <span className="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+              In stock · {product.stock} available
+            </span>
+          )}
+        </div>
 
         <button
           type="button"
           onClick={handleAddToCart}
-          disabled={product.stock === 0}
-          className="w-full rounded-xl bg-green-800 px-4 py-3 font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400"
+          disabled={isOutOfStock}
+          aria-label={`Add ${product.title} to cart`}
+          className="w-full rounded-xl bg-green-800 px-4 py-3 font-semibold text-white transition hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-400"
         >
-          Add to cart
+          {isOutOfStock
+            ? "Out of stock"
+            : added
+              ? "Added to cart ✓"
+              : "Add to cart"}
         </button>
       </div>
     </article>
